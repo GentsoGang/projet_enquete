@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Enquête Interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🕵️ Enquête Criminelle</h1>
+
+    <label for="suspects">Choisissez un suspect :</label>
+    <select id="suspects"></select>
+
+    <label for="crimes">Choisissez un crime :</label>
+    <select id="crimes"></select>
+
+    <button onclick="getVerdict()">Vérifier le verdict</button>
+
+    <button onclick="location.href='quiz.html'">Aller au Quiz</button>
+
+    <p id="resultat"></p>
+  </div>
+
+  <script>
+    async function chargerListes() {
+      const suspects = await fetch("/suspects").then(r => r.json());
+      const crimes = await fetch("/crimes").then(r => r.json());
+
+      const suspectSelect = document.getElementById("suspects");
+      suspects.forEach(s => {
+        let opt = document.createElement("option");
+        opt.value = s.trim();
+        opt.textContent = s.trim();
+        suspectSelect.appendChild(opt);
+      });
+
+      const crimeSelect = document.getElementById("crimes");
+      crimes.forEach(c => {
+        let opt = document.createElement("option");
+        opt.value = c.trim();
+        opt.textContent = c.trim();
+        crimeSelect.appendChild(opt);
+      });
+    }
+
+    async function getVerdict() {
+      const suspect = document.getElementById("suspects").value;
+      const crime = document.getElementById("crimes").value;
+      const res = await fetch(`/verdict?suspect=${suspect}&crime=${crime}`);
+      const verdict = await res.text();
+      document.getElementById("resultat").innerText = "⚖️ Verdict : " + verdict;
+    }
+
+    window.onload = chargerListes;
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Enquête</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz Enquête</h1>
+    <div class="quiz-container">
+      <div class="quiz-section">
+        <h1>Quiz Crime</h1>
+        <label for="crimeSelect">Choisissez un crime :</label>
+        <select id="crimeSelect"></select>
+        <button onclick="fetchGuiltySuspects()">Voir les coupables</button>
+        <p id="guiltyResult"></p>
+      </div>
+
+      <div class="quiz-section">
+        <h1>Quiz Suspect</h1>
+        <label for="suspectSelect">Choisissez un suspect :</label>
+        <select id="suspectSelect"></select>
+        <button onclick="fetchAssociatedCrime()">Voir le crime associé</button>
+        <p id="crimeResult"></p>
+      </div>
+    </div>
+    <button onclick="location.href='index.html'">Retour à l'accueil</button>
+  </div>
+  <script src="quiz.js"></script>
+</body>
+</html>
